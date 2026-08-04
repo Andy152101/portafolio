@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Nayeli Altamar — Desarrolladora de software</title>
+    <meta
+      name="description"
+      content="Desarrolladora full-stack en Barranquilla. Java, Spring Boot, React, PostgreSQL. Construyo sistemas que convierten mediciones en decisiones."
+    />
+    <meta name="author" content="Nayeli Andrea Altamar Martínez" />
+
+    <!-- Tarjeta al compartir el enlace (LinkedIn, WhatsApp, Slack).
+         PENDIENTE: sube una imagen de 1200x630 a /public/portada.png,
+         cambia TU-DOMINIO por el dominio real y descomenta og:image.
+
+         OJO: la URL tiene que ser ABSOLUTA. LinkedIn no resuelve rutas
+         relativas como "/portada.png" y la vista previa sale sin imagen. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://TU-DOMINIO.vercel.app/" />
+    <meta property="og:title" content="Nayeli Altamar — Desarrolladora de software" />
+    <meta
+      property="og:description"
+      content="Construyo sistemas que convierten mediciones en decisiones, y que no afirman más de lo que sus datos sostienen."
+    />
+    <!-- <meta property="og:image" content="https://TU-DOMINIO.vercel.app/portada.png" /> -->
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/icono.svg" />
+
+    <!-- Space Grotesk para titulares (geométrica, con carácter, sin sonar a
+         plantilla) e Inter para texto. Si quieres probar otra pareja, cambia
+         este enlace y las variables --fuente-titulo / --fuente-texto de
+         globals.css: no hay que tocar nada más.
+         preconnect para que no bloqueen el primer pintado; display=swap para
+         que el texto sea legible mientras cargan. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Tema antes de que React monte.
+      Sin esto, quien tiene el tema oscuro guardado ve un fogonazo blanco en
+      cada carga. Es un script bloqueante a propósito: son tres líneas y evita
+      el parpadeo.
+    -->
+    <script>
+      (function () {
+        try {
+          var guardado = localStorage.getItem('tema')
+          var oscuro = guardado
+            ? guardado === 'oscuro'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.dataset.tema = oscuro ? 'oscuro' : 'claro'
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="raiz"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
